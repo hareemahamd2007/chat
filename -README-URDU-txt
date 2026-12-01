@@ -1,0 +1,41 @@
+PUNJAB EDUCATION AI — START GUIDE
+=================================
+
+Is ZIP mein website ka starter project hai:
+- Class 1 se Class 8 selection
+- Subject selection
+- Punjab textbook PDF upload
+- Uploaded PDF se relevant text dhoondh kar AI answer
+- Answer ke saath book aur page reference
+- English / Urdu / Both answer preference
+- Microphone se question bolna (browser support par depend karta hai)
+- Speaker se answer sunna
+
+WINDOWS PAR CHALANE KA TAREEQA
+------------------------------
+1. ZIP ko Extract karein.
+2. Python 3.10 ya newer install hona chahiye.
+3. run_windows.bat par double-click karein. Ye packages install karega.
+4. Project folder mein .env file kholein.
+5. OPENAI_API_KEY= ke baad apni API key paste karein.
+   API key kisi ko share na karein aur public GitHub repository mein upload na karein.
+6. run_app.bat par double-click karein.
+7. Browser mein ye address kholein: http://127.0.0.1:5000
+8. Class select karein, subject select karein, PDF upload karein.
+9. Phir question type karein ya microphone use karein.
+
+IMPORTANT
+---------
+- Ye local starter app hai, abhi public internet par hosted nahi hai.
+- Public link banane ke liye hosting account aur secure server configuration chahiye.
+- AI API usage may cost money; check your API account's pricing and limits.
+- Punjab Textbook Board ki official/current PDF files aapko upload karni hongi.
+- Scanned/image-only PDFs ka text is starter version mein extract nahi hota.
+- Voice typing availability browser/device/language par depend karti hai.
+- PDF uploads local uploads folder aur library.json mein store hote hain.
+- Real school use se pehle teacher/admin se PDFs, answers, privacy, and security verify karwayein.
+- Is starter version mein multiple PDF uploads supported hain; ek waqt mein selected class/subject ke relevant passages use hote hain.
+
+API KEY SAFETY
+--------------
+API key sirf server ki .env file mein rakhein. Browser JavaScript mein kabhi na likhein.

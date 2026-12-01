@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punjab Education AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">📚</div><div><strong>Punjab Education AI</strong><small>Smart learning for Classes 1–8</small></div></div>
+    <span class="status"><i></i> Learning assistant</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-heading">STUDENT SETTINGS</div>
+      <label for="classSelect">Choose your class</label>
+      <select id="classSelect">
+        {% for c in classes %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+      <label for="subjectSelect">Choose subject</label>
+      <select id="subjectSelect">
+        <option value="">All / Not selected</option>
+        <option>English</option><option>Urdu</option><option>Mathematics</option>
+        <option>Science</option><option>General Science</option><option>Computer</option>
+        <option>Social Studies</option><option>Islamiat</option>
+      </select>
+      <label for="languageSelect">Answer language</label>
+      <select id="languageSelect"><option>Both</option><option>English</option><option>Urdu</option></select>
+
+      <div class="divider"></div>
+      <div class="side-heading">TEXTBOOK LIBRARY</div>
+      <p class="hint">Upload the correct Punjab textbook PDF for the selected class and subject.</p>
+      <form id="uploadForm">
+        <input type="text" id="uploadSubject" placeholder="Subject (e.g. Science)" required>
+        <input type="file" id="pdfFile" accept="application/pdf,.pdf" required>
+        <button class="upload-btn" type="submit">＋ Upload PDF</button>
+      </form>
+      <div id="uploadStatus" class="small-status"></div>
+      <div id="libraryList" class="library-list"></div>
+      <p class="privacy-note">PDFs stay in this app's uploads folder. Only relevant text passages are sent to the AI service when you ask a question.</p>
+    </aside>
+
+    <section class="chat-panel">
+      <div class="welcome" id="welcome">
+        <div class="welcome-art">🎓</div>
+        <div class="eyebrow">YOUR DIGITAL STUDY PARTNER</div>
+        <h1>Assalam-o-Alaikum!<br><span>What would you like to learn?</span></h1>
+        <p>Ask a question from your uploaded Punjab textbooks. You can type or use the microphone.</p>
+        <div class="suggestions">
+          <button class="suggestion">Explain photosynthesis</button>
+          <button class="suggestion">What are fractions?</button>
+          <button class="suggestion">Define a noun</button>
+        </div>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="questionInput" rows="1" placeholder="Type your question here..."></textarea>
+          <button id="micBtn" class="round-btn" title="Speak your question" aria-label="Speak your question">🎤</button>
+          <button id="sendBtn" class="send-btn" title="Send question">➤</button>
+        </div>
+        <div class="composer-note">Answers are based on uploaded textbook PDFs. Always check the cited chapter/page.</div>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
